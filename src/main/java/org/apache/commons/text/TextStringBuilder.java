@@ -486,7 +486,7 @@ public class TextStringBuilder implements CharSequence, Appendable, Serializable
         if (startIndex < 0 || startIndex > chars.length) {
             throw new StringIndexOutOfBoundsException("Invalid startIndex: " + startIndex);
         }
-        if (length < 0 || startIndex + length > chars.length) {
+        if (length < 0 || length > chars.length - startIndex) {
             throw new StringIndexOutOfBoundsException("Invalid length: " + length);
         }
         if (length > 0) {
@@ -525,7 +525,7 @@ public class TextStringBuilder implements CharSequence, Appendable, Serializable
             if (startIndex < 0 || startIndex > totalLength) {
                 throw new StringIndexOutOfBoundsException("startIndex must be valid");
             }
-            if (length < 0 || startIndex + length > totalLength) {
+            if (length < 0 || length > totalLength - startIndex) {
                 throw new StringIndexOutOfBoundsException("length must be valid");
             }
             final int len = length();
@@ -2214,7 +2214,7 @@ public class TextStringBuilder implements CharSequence, Appendable, Serializable
         if (offset < 0 || offset > chars.length) {
             throw new StringIndexOutOfBoundsException("Invalid offset: " + offset);
         }
-        if (length < 0 || offset + length > chars.length) {
+        if (length < 0 || length > chars.length - offset) {
             throw new StringIndexOutOfBoundsException("Invalid length: " + length);
         }
         if (length > 0) {
@@ -3209,7 +3209,7 @@ public class TextStringBuilder implements CharSequence, Appendable, Serializable
         if (startIndex < 0 || startIndex > strLength) {
             throw new StringIndexOutOfBoundsException("startIndex must be valid");
         }
-        if (length < 0 || startIndex + length > strLength) {
+        if (length < 0 || length > strLength - startIndex) {
             throw new StringIndexOutOfBoundsException("length must be valid");
         }
     }
