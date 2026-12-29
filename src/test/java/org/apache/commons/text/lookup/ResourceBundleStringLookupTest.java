@@ -67,7 +67,7 @@ class ResourceBundleStringLookupTest {
     @Test
     void testExceptionGettingString() {
         final ResourceBundleStringLookup mockLookup = spy(ResourceBundleStringLookup.class);
-        when(mockLookup.getString(TEST_RESOURCE_BUNDLE, KEY)).thenThrow(ClassCastException.class);
+        when(mockLookup.getString(TEST_RESOURCE_BUNDLE, KEY)).thenThrow(new ClassCastException());
         assertThrows(IllegalArgumentException.class, () -> mockLookup.apply(AbstractStringLookup.toLookupKey(TEST_RESOURCE_BUNDLE, KEY)));
     }
 
