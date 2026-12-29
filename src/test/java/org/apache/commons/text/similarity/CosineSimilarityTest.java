@@ -28,6 +28,31 @@ import org.junit.jupiter.api.Test;
 class CosineSimilarityTest {
 
     @Test
+    void testCosineSimilarityLargeOppositeVectors() {
+        final Map<CharSequence, Integer> left = new HashMap<>();
+        final Map<CharSequence, Integer> right = new HashMap<>();
+        for (int i = 0; i < 3; i++) {
+            left.put(Integer.toString(i), Integer.MAX_VALUE);
+            right.put(Integer.toString(i), -Integer.MAX_VALUE);
+        }
+        assertEquals(1.0, CosineSimilarity.INSTANCE.cosineSimilarity(left, left), 1e-15);
+        assertEquals(-1.0, CosineSimilarity.INSTANCE.cosineSimilarity(left, right), 1e-15);
+    }
+
+    @Test
+    void testCosineSimilarityPreservesSmallResidual() {
+        final Map<CharSequence, Integer> left = new HashMap<>();
+        final Map<CharSequence, Integer> right = new HashMap<>();
+        for (int i = 0; i < 7; i++) {
+            left.put(Integer.toString(i), i == 3 ? 1 : Integer.MAX_VALUE);
+            right.put(Integer.toString(i), i == 3 ? 1 : (i < 3 ? Integer.MAX_VALUE : -Integer.MAX_VALUE));
+        }
+        // The six large products cancel exactly, leaving the middle product.
+        final double expected = 1.0 / (6.0 * Integer.MAX_VALUE * Integer.MAX_VALUE + 1);
+        assertEquals(expected, CosineSimilarity.INSTANCE.cosineSimilarity(left, right), 1e-32);
+    }
+
+    @Test
     void testCosineSimilarityReturningDoubleWhereByteValueIsZero() {
         final Map<CharSequence, Integer> hashMap = new HashMap<>();
         assertEquals(0.0, CosineSimilarity.INSTANCE.cosineSimilarity(hashMap, hashMap), 0.01);
