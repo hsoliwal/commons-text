@@ -16,6 +16,7 @@
  */
 package org.apache.commons.text.similarity;
 
+import java.math.BigInteger;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
@@ -87,10 +88,21 @@ public class CosineSimilarity {
      */
     private double dot(final Map<CharSequence, Integer> leftVector, final Map<CharSequence, Integer> rightVector, final Set<CharSequence> intersection) {
         long dotProduct = 0;
+        BigInteger wideSum = null;
         for (final CharSequence key : intersection) {
-            dotProduct += leftVector.get(key) * (long) rightVector.get(key);
+            final long product = leftVector.get(key) * (long) rightVector.get(key);
+            if (wideSum != null) {
+                wideSum = wideSum.add(BigInteger.valueOf(product));
+            } else {
+                try {
+                    dotProduct = Math.addExact(dotProduct, product);
+                } catch (final ArithmeticException ex) {
+                    // An individual product fits in a long, but their sum can overflow.
+                    wideSum = BigInteger.valueOf(dotProduct).add(BigInteger.valueOf(product));
+                }
+            }
         }
-        return dotProduct;
+        return wideSum == null ? dotProduct : wideSum.doubleValue();
     }
 
     /**
