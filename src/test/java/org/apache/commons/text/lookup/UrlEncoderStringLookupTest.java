@@ -45,7 +45,7 @@ class UrlEncoderStringLookupTest {
     void testExceptionGettingString() throws UnsupportedEncodingException {
         final UrlEncoderStringLookup mockLookup = spy(UrlEncoderStringLookup.class);
         when(mockLookup.encode(DATA, StandardCharsets.UTF_8.displayName()))
-            .thenThrow(UnsupportedEncodingException.class);
+            .thenThrow(new UnsupportedEncodingException());
         assertThrows(IllegalArgumentException.class, () -> mockLookup.apply(DATA));
     }
 
